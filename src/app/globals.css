@@ -1,26 +1,85 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green: #31563d;
+  --green-dark: #203e2d;
+  --beige: #dfceb1;
+  --ivory: #f8f5ef;
+  --ink: #252b25;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest: var(--green);
+  --color-sand: var(--beige);
+  --color-cream: var(--ivory);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ivory);
+  color: var(--ink);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Container mengikuti lebar layar */
+.container-custom {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(24px, 5vw, 100px);
+}
+
+/* Section utama minimal setinggi layar */
+.section-padding {
+  min-height: 100vh;
+  padding-block: clamp(80px, 8vw, 140px);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 24px;
+  background: var(--green);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.button-primary:hover {
+  background: var(--green-dark);
+}
+
+@media (max-width: 768px) {
+  .container-custom {
+    padding-inline: 20px;
+  }
+
+  .section-padding {
+    min-height: 100svh;
+    padding-block: 80px;
+  }
 }
